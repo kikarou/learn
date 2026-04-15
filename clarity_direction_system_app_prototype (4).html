@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mastery Life Design System</title>
+
+<style>
+:root {
+  --bg: #070b14;
+  --card: rgba(17, 24, 39, 0.75);
+  --glass: rgba(255,255,255,0.06);
+  --accent: #22c55e;
+  --text: #ffffff;
+  --sub: #9ca3af;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: radial-gradient(circle at top, #0b1220, #020617 70%);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  max-width: 430px;
+  height: 95vh;
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+}
+
+.header {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+}
+
+.title { font-weight: 600; letter-spacing: 0.5px; }
+
+.nav-btn {
+  font-size: 12px;
+  color: var(--sub);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-btn:hover { color: #fff; transform: translateY(-1px); }
+
+.progress { height: 3px; background: rgba(255,255,255,0.05); }
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+  width: 0%;
+  transition: width .35s ease;
+}
+
+.dashboard {
+  padding: 22px;
+  overflow-y: auto;
+  animation: fadeIn .5s ease;
+}
+
+.module { margin-bottom: 18px; }
+
+.module h3 {
+  font-size: 12px;
+  color: var(--sub);
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.lesson-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  color: white;
+  text-align: left;
+  margin-bottom: 10px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-btn:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: 0.5s;
+}
+
+.lesson-btn:hover:before { left: 100%; }
+
+.lesson-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34,197,94,0.4);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+
+.lesson-view {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  animation: fadeIn .35s ease;
+}
+
+.lesson-view.active { display: flex; }
+
+.card {
+  flex: 1;
+  padding: 30px;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  animation: slideIn .35s ease;
+}
+
+.card.active { display: flex; }
+
+h2 { margin-bottom: 12px; font-size: 22px; }
+
+p { color: var(--sub); line-height: 1.75; font-size: 15px; }
+
+textarea {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(0,0,0,0.25);
+  color: white;
+  min-height: 120px;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: rgba(34,197,94,0.5);
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.1);
+}
+
+.lesson-nav {
+  display: none;
+  justify-content: space-between;
+  padding: 16px;
+  background: rgba(255,255,255,0.02);
+}
+
+.lesson-nav.active { display: flex; }
+
+button {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border: none;
+  padding: 12px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  color: white;
+  font-weight: 500;
+}
+
+button:hover { transform: scale(1.04); }
+
+button.secondary {
+  background: rgba(255,255,255,0.06);
+  color: var(--sub);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<div class="header">
+  <div class="title">Mastery Life Design System</div>
+  <div class="nav-btn" onclick="goHome()">Home</div>
+</div>
+
+<div class="progress"><div class="progress-bar" id="progress"></div></div>
+
+<div class="dashboard" id="dashboard">
+
+<div class="module">
+  <h3>Module 1 — Awareness</h3>
+  <button class="lesson-btn" onclick="startLesson(0)">Life Audit</button>
+</div>
+
+<div class="module">
+  <h3>Module 2 — Clarity</h3>
+  <button class="lesson-btn" onclick="startLesson(10)">Define Direction</button>
+</div>
+
+<div class="module">
+  <h3>Module 3 — Decision Mastery</h3>
+  <button class="lesson-btn" onclick="startLesson(20)">Aligned Decisions</button>
+</div>
+
+<div class="module">
+  <h3>Module 4 — Execution</h3>
+  <button class="lesson-btn" onclick="startLesson(30)">Execution System</button>
+</div>
+
+<div class="module">
+  <h3>Module 5 — Integration</h3>
+  <button class="lesson-btn" onclick="startLesson(40)">Sustain Alignment</button>
+</div>
+
+</div>
+
+<div class="lesson-view" id="lessonView">
+
+<div class="card"><h2>Awareness</h2><p>You are already living a system. The question is whether it is conscious or unconscious.</p></div>
+<div class="card"><h2>Awareness</h2><p>Your life is shaped by patterns you rarely question.</p></div>
+<div class="card"><h2>Awareness</h2><p>What you do repeatedly becomes your identity.</p></div>
+<div class="card"><h2>Reflection</h2><p>Where is your life working right now?</p><textarea></textarea></div>
+<div class="card"><h2>Reflection</h2><p>Where are you avoiding responsibility?</p><textarea></textarea></div>
+<div class="card"><h2>Reflection</h2><p>What patterns keep repeating?</p><textarea></textarea></div>
+<div class="card"><h2>Framework</h2><p>Life Audit: Health, Work, Relationships, Energy, Purpose</p></div>
+<div class="card"><h2>Framework</h2><p>Pattern recognition reveals unconscious design.</p></div>
+<div class="card"><h2>Action</h2><p>Name one pattern you are ready to break.</p></div>
+<div class="card"><h2>Action</h2><p>Take a disrupting action today.</p></div>
+
+<div class="card"><h2>Clarity</h2><p>Clarity is not discovered—it is eliminated into existence.</p></div>
+<div class="card"><h2>Clarity</h2><p>Every option you keep open weakens direction.</p></div>
+<div class="card"><h2>Clarity</h2><p>Commitment creates clarity faster than thinking.</p></div>
+<div class="card"><h2>Reflection</h2><p>What truly matters to you beyond expectation?</p></div>
+<div class="card"><h2>Reflection</h2><p>Where does your energy naturally move?</p></div>
+<div class="card"><h2>Reflection</h2><p>What would you remove if simplifying life?</p></div>
+<div class="card"><h2>Framework</h2><p>Constraint Filter: remove noise until truth remains.</p></div>
+<div class="card"><h2>Framework</h2><p>Energy Signal: follow what expands life energy.</p></div>
+<div class="card"><h2>Action</h2><p>Define your one-sentence Direction Statement.</p></div>
+<div class="card"><h2>Action</h2><p>Remove one non-essential commitment today.</p></div>
+
+<div class="card"><h2>Decision Mastery</h2><p>Indecision is not neutral—it is self-abandonment.</p></div>
+<div class="card"><h2>Decision Mastery</h2><p>Not deciding is also a decision.</p></div>
+<div class="card"><h2>Decision Mastery</h2><p>Identity is shaped by what you commit to.</p></div>
+<div class="card"><h2>Reflection</h2><p>What decision are you avoiding?</p></div>
+<div class="card"><h2>Reflection</h2><p>What fear sits underneath it?</p></div>
+<div class="card"><h2>Reflection</h2><p>What identity are you protecting?</p></div>
+<div class="card"><h2>Framework</h2><p>10/10/10: time reveals truth of consequences.</p></div>
+<div class="card"><h2>Framework</h2><p>Identity cost: what does delay cost your future self?</p></div>
+<div class="card"><h2>Action</h2><p>Make the decision you’ve avoided.</p></div>
+<div class="card"><h2>Action</h2><p>Act within 24 hours.</p></div>
+
+<div class="card"><h2>Execution</h2><p>Clarity without execution is self-deception.</p></div>
+<div class="card"><h2>Execution</h2><p>You don’t rise to goals—you fall to systems.</p></div>
+<div class="card"><h2>Execution</h2><p>Action is where identity is reinforced.</p></div>
+<div class="card"><h2>Reflection</h2><p>Where are you not executing?</p></div>
+<div class="card"><h2>Reflection</h2><p>What is the smallest possible step?</p></div>
+<div class="card"><h2>Reflection</h2><p>What friction blocks action?</p></div>
+<div class="card"><h2>Framework</h2><p>Minimum Effective Action: smallest repeatable step.</p></div>
+<div class="card"><h2>Framework</h2><p>Friction removal: reduce resistance before effort.</p></div>
+<div class="card"><h2>Action</h2><p>Do the smallest action immediately.</p></div>
+<div class="card"><h2>Action</h2><p>Design your next 7 days of execution.</p></div>
+
+<div class="card"><h2>Integration</h2><p>Alignment is not achieved—it is returned to.</p></div>
+<div class="card"><h2>Integration</h2><p>You will drift. Mastery is shortening return time.</p></div>
+<div class="card"><h2>Integration</h2><p>Your system must survive disruption.</p></div>
+<div class="card"><h2>Reflection</h2><p>Where do you drift?</p></div>
+<div class="card"><h2>Reflection</h2><p>What pulls you out of alignment?</p></div>
+<div class="card"><h2>Reflection</h2><p>What brings you back fastest?</p></div>
+<div class="card"><h2>Framework</h2><p>Weekly Reset: Review → Realign → Recommit</p></div>
+<div class="card"><h2>Framework</h2><p>Drift awareness: detect early deviation.</p></div>
+<div class="card"><h2>Action</h2><p>Schedule your weekly reset ritual.</p></div>
+<div class="card"><h2>Action</h2><p>Define your alignment triggers.</p></div>
+
+</div>
+
+<div class="lesson-nav" id="lessonNav">
+  <button class="secondary" onclick="prev()">Back</button>
+  <button onclick="next()">Next</button>
+</div>
+
+</div>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const progress = document.getElementById('progress');
+const dashboard = document.getElementById('dashboard');
+const lessonView = document.getElementById('lessonView');
+const lessonNav = document.getElementById('lessonNav');
+
+let current = 0;
+let lessonStart = 0;
+let lessonEnd = 0;
+
+function startLesson(index){
+  dashboard.style.opacity = '0';
+  setTimeout(()=>{
+    dashboard.style.display='none';
+    lessonView.classList.add('active');
+    lessonNav.classList.add('active');
+  },200);
+
+  lessonStart = index;
+  lessonEnd = index + 10;
+  current = index;
+  update();
+}
+
+function goHome(){
+  lessonView.classList.remove('active');
+  lessonNav.classList.remove('active');
+  dashboard.style.display='block';
+}
+
+function update(){
+  cards.forEach((c,i)=>c.classList.toggle('active',i===current));
+  progress.style.width = ((current-lessonStart+1)/(lessonEnd-lessonStart))*100 + '%';
+}
+
+function next(){
+  if(current < lessonEnd-1){ current++; update(); }
+  else { goHome(); }
+}
+
+function prev(){ if(current > lessonStart){ current--; update(); }}
+
+// 🧠 MOBILE TAP NAVIGATION (LEFT = BACK, RIGHT = NEXT)
+lessonView.addEventListener('click', function(e){
+  if (!lessonView.classList.contains('active')) return;
+
+  // prevent triggering when typing or interacting with inputs
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+
+  const rect = lessonView.getBoundingClientRect();
+  const x = e.clientX - rect.left;
+
+  const isLeft = x < rect.width / 2;
+
+  if (isLeft) {
+    prev();
+  } else {
+    next();
+  }
+});
+
+update();
+</script>
+
+</body>
+</html>
